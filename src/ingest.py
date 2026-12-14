@@ -11,7 +11,7 @@ ef = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-Mi
 collection = client.get_or_create_collection(name="policy", embedding_function=ef) # type: ignore
 
 # 4. Read and Chunk Data
-with open("../docs/company_policy.txt", "r") as f:
+with open("docs/company_policy.txt", "r", encoding="utf-8") as f:
     # Split by lines to create separate facts
     documents = [
         line for line in f.read().split('\n') 
